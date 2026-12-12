@@ -80,3 +80,7 @@ CLAUDE.md                Anweisung für Claude (Weg B)
 - **Gewicht als Index:** Mit `"gewicht_anzeige": "index"` zeigt das Buch dein Gewicht als Index (Start = 100). Praktisch, wenn du Screenshots teilen willst, ohne Kilos zu zeigen.
 - **Challenges:** Eine kleine Wette pro Woche, zum Beispiel „im Schnitt 10.000 Schritte pro Tag“. Sie stehen auf der Wochenseite und gesammelt auf einer eigenen Seite.
 - Das Buch ersetzt keine ärztliche Beratung.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE). Nutzen, anpassen und weitergeben ausdrücklich erwünscht.
