@@ -1,0 +1,14 @@
+{
+  "titel": "Mein Fitness-Tagebuch (Beispiel)",
+  "start_datum": "2026-01-04",
+  "ziel_datum": "2026-08-02",
+  "wochen_geplant": 30,
+  "start_gewicht_kg": 96.0,
+  "ziel_gewicht_kg": 84.0,
+  "gewicht_anzeige": "kg",
+  "entschluss": "Ich habe beschlossen, nicht mehr auszusteigen.",
+  "warum": "Mehr Energie im Alltag, gesünder sein und mich wieder wohlfühlen.",
+  "regel": "Nicht perfekt. Nur die nächste gute Entscheidung.",
+  "kalorien_app": "Kalorien-App",
+  "training_punkte_name": "Punkte"
+}

@@ -1,0 +1,8 @@
+# Deine persoenlichen Daten bleiben auf deinem Rechner.
+meine-daten/
+buch/daten.js
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

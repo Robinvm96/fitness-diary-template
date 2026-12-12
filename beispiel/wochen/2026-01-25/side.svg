@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 480" width="200" height="480">
+  <rect width="200" height="480" fill="#efe9da"/>
+  <g fill="#5f7d70">
+  <ellipse cx="100" cy="62" rx="22" ry="25"/>
+  <rect x="88" y="84" width="24" height="18"/>
+  <path d="M80 100 Q131 150 118 230 L104 300 L80 300 Q70 200 80 100Z"/>
+  <rect x="80" y="296" width="24" height="150" rx="10"/>
+  <rect x="96" y="108" width="16" height="120" rx="8" transform="rotate(4 104 108)"/>
+  </g>
+  <text x="100" y="472" font-family="Arial" font-size="12" text-anchor="middle" fill="#8a8473">Platzhalter</text>
+</svg>
