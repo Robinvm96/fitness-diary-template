@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fitness-Tagebuch</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="book" aria-label="Fitness-Tagebuch">
+        <div class="book-spine" aria-hidden="true"></div>
+        <article class="page page-left" id="leftPage"></article>
+        <article class="page page-right" id="rightPage"></article>
+      </section>
+
+      <nav class="controls" aria-label="Navigation">
+        <button class="nav-button" id="prevPage" type="button" aria-label="Vorherige Seite">
+          <span aria-hidden="true">&lsaquo;</span>
+        </button>
+        <div class="page-count" id="pageCount"></div>
+        <button class="nav-button" id="nextPage" type="button" aria-label="Nächste Seite">
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button class="nav-button" id="endPage" type="button" aria-label="Zum Ende springen" title="Zum Ende">
+          <span aria-hidden="true">&raquo;</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- Beispieldaten liegen im Repository. daten.js entsteht lokal aus meine-daten/
+         (python werkzeuge/buch_bauen.py) und wird nie mit hochgeladen. -->
+    <script src="daten-beispiel.js"></script>
+    <script src="daten.js" onerror="this.remove()"></script>
+    <script src="buch.js"></script>
+  </body>
+</html>
