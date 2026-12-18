@@ -1,88 +1,91 @@
-# Fitness-Tagebuch als Buch
+# Fitness diary as a book
 
-> **English:** The English edition (book, scripts, Claude instructions, example data) is in the [`en`](en/) folder. Start with [en/README.md](en/README.md).
+A template for a personal fitness and weight-loss diary. Every Sunday you log your week, and it turns into a book you can flip through in your browser: one spread per week with photos, numbers and a few sentences, and at the end your trend, a before-and-after page and a "body journey" made of cut-out side views.
 
-Eine Vorlage für ein persönliches Fitness- und Abnehm-Tagebuch. Jeden Sonntag trägst du deine Woche ein, und daraus entsteht ein Buch, das du im Browser durchblättern kannst: pro Woche eine Doppelseite mit Fotos, Kennzahlen und ein paar Sätzen dazu, am Ende Verlauf, Vergleich und eine „Körperreise“ aus freigestellten Seitenansichten.
+![One week as a spread, with example data](docs/preview-week.png)
 
-![Eine Wochen-Doppelseite mit Beispieldaten](docs/vorschau-woche.png)
+Everything in this repository is **example data and placeholder silhouettes**. No real person, no real values.
 
-Alles in diesem Repository sind **Beispieldaten und Platzhalter-Silhouetten**. Keine echte Person, keine echten Werte.
+## Two ways
 
-## Zwei Wege
-
-| | Ohne KI | Mit Claude |
+| | Without AI | With Claude |
 |---|---|---|
-| Wer fragt die Woche ab? | Ein Skript im Terminal | Claude im Gespräch |
-| Wer baut das Buch? | `buch_bauen.py` | dasselbe Skript, Claude startet es |
-| Verlassen Daten den Rechner? | Nein | Ja, deine Antworten gehen an Claude |
-| Fotos | bleiben lokal | bleiben lokal (Claude darf sie nicht öffnen, siehe unten) |
+| Who asks about your week? | A script in the terminal | Claude, in a conversation |
+| Who builds the book? | `build_book.py` | the same script, Claude runs it |
+| Does data leave your computer? | No | Yes, your answers go to Claude |
+| Photos | stay local | stay local (Claude is not allowed to open them, see below) |
 
-Beide Wege schreiben dieselben Dateien. Du kannst jederzeit wechseln.
+Both ways write the same files. You can switch at any time.
 
-## Was du brauchst
+## What you need
 
-- Python 3.9 oder neuer (nur Standardbibliothek, keine Installation nötig)
-- einen Browser
-- optional für die freigestellten Seitenansichten: `pip install -r werkzeuge/freistellen-requirements.txt`
-- optional für Weg B: [Claude Code](https://claude.com/claude-code)
+- Python 3.9 or newer (standard library only, nothing to install)
+- a browser
+- optional, for the cut-out side views: `pip install -r tools/cutout-requirements.txt`
+- optional, for way B: [Claude Code](https://claude.com/claude-code)
 
-## Erst mal anschauen
+## Get the template
 
-Öffne `buch/index.html` im Browser. Du siehst das Beispielbuch. Blättern mit den Pfeiltasten.
+Click **Code → Download ZIP** on GitHub (or `git clone`), unzip it and open the folder in a terminal. All commands below run inside it.
 
-## Weg A: ganz ohne KI
+## Have a look first
+
+Open `book/index.html` in your browser. You see the example book. Turn pages with the arrow keys.
+
+## Way A: no AI at all
 
 ```bash
-python werkzeuge/einrichten.py      # einmalig: legt meine-daten/ an
-python werkzeuge/neuer_checkin.py   # jeden Sonntag
+python tools/setup.py         # once: creates my-data/
+python tools/new_checkin.py   # every Sunday
 ```
 
-1. `einrichten.py` fragt Startgewicht, Ziel, Zieldatum, wie viele Wochen das Buch haben soll (Standard 30), deinen Entschluss und dein Warum. Lege danach deine Startfotos nach `meine-daten/start/` (`front.jpg`, `side.jpg`, optional `start.jpg`).
-2. Jeden Sonntag fragt `neuer_checkin.py` die letzte Woche (Sonntag bis Samstag) ab: Gewicht, pro Tag Schritte, Kalorien und Training, dazu Zufriedenheit, Energie, Challenge, was gut lief, was schwierig war, Learning, Fokus. Es schreibt `meine-daten/wochen/JJJJ-MM-TT/check-in.md`, rechnet Summen und baut das Buch neu.
-3. Lege `front.jpg` und `side.jpg` in den Wochenordner. Wenn du sie später ablegst: `python werkzeuge/buch_bauen.py`.
-4. Optional für die Körperreise: `python werkzeuge/seite_freistellen.py`. Das stellt dich auf `side.jpg` frei, lokal mit [rembg](https://github.com/danielgatis/rembg). Beim ersten Start lädt rembg einmal ein Modell herunter, deine Fotos bleiben auf dem Rechner.
+1. `setup.py` asks for your weight unit (kg or lb), start weight, target, target date, how many weeks the book should cover (default 30), your commitment and your why. Then put your start photos in `my-data/start/` (`front.jpg`, `side.jpg`, optional `start.jpg`).
+2. Every Sunday `new_checkin.py` asks about the past week (Sunday to Saturday): weight, steps, calories and training per day, plus satisfaction, energy, challenge, what went well, what was hard, learning and focus. It writes `my-data/weeks/YYYY-MM-DD/check-in.md`, adds everything up and rebuilds the book.
+3. Put `front.jpg` and `side.jpg` into the week's folder. If you add them later: `python tools/build_book.py`.
+4. Optional for the body journey: `python tools/cutout_side.py`. It cuts you out of `side.jpg`, locally, with [rembg](https://github.com/danielgatis/rembg). On the first run rembg downloads a model once. Your photos stay on your computer.
 
-Du kannst `check-in.md` auch einfach von Hand schreiben, Vorlage: `vorlagen/check-in.md`.
+You can also write `check-in.md` by hand. Template: `templates/check-in.md`.
 
-## Weg B: mit Claude
+## Way B: with Claude
 
-Öffne den Ordner in Claude Code und sag: „Lies CLAUDE.md und richte mein Fitness-Tagebuch ein.“ Für jeden Sonntag liegt ein fertiger Prompt in `claude/sonntags-checkin.md`, den du als geplante Aufgabe anlegen oder von Hand einfügen kannst.
+Open the folder in Claude Code and say: "Read CLAUDE.md and set up my fitness diary." For every Sunday there's a ready prompt in `claude/sunday-check-in.md` that you can set up as a scheduled task or paste by hand.
 
-Claude fragt dann die Woche im Gespräch ab, schreibt `check-in.md`, startet `buch_bauen.py` und fasst die Woche kurz zusammen. Gut für alle, die lieber reden als Formulare ausfüllen, und für ehrliches Feedback zur Woche.
+Claude then asks about your week in a conversation, writes `check-in.md`, runs `build_book.py` and sums up the week. Good for anyone who'd rather talk than fill in forms, and for honest feedback on the week.
 
-**Was Claude dabei sieht:** alles, was du im Gespräch erzählst (Gewicht, Kalorien, Beschwerden, Gefühle), und die Dateien in `meine-daten/`, die es liest. **Fotos:** `CLAUDE.md` verbietet Claude, Bilder zu öffnen, und `.claude/settings.json` sperrt das Lesen von Bilddateien in `meine-daten/`. Das ist eine Sperre in Claude Code, keine Verschlüsselung. Wer ganz sicher gehen will, nimmt Weg A.
+**What Claude sees:** everything you tell it in the conversation (weight, calories, aches, feelings) and the files in `my-data/` that it reads. **Photos:** `CLAUDE.md` tells Claude not to open images, and `.claude/settings.json` blocks reading image files in `my-data/`. That's a lock inside Claude Code, not encryption. If you want to be completely sure, use way A.
 
-## Datenschutz
+## Privacy
 
-- Deine Daten liegen nur in `meine-daten/` und `buch/daten.js`. Beides steht in `.gitignore`, wird also nicht mit hochgeladen, wenn du dein Repository pushst.
-- Das Buch ist eine lokale HTML-Datei. Es lädt nichts aus dem Internet und schickt nichts weg.
-- Wenn du dein eigenes Tagebuch auf GitHub sicherst, dann in einem **privaten** Repository und nur, wenn du das wirklich willst.
+- Your data lives only in `my-data/` and `book/data.js`. Both are in `.gitignore`, so they are not uploaded when you push your repository.
+- The book is a local HTML file. It loads nothing from the internet and sends nothing anywhere.
+- If you back up your own diary on GitHub, use a **private** repository, and only if you really want to.
 
-## Dateien
+## Files
 
 ```text
-buch/                    Das Buch im Browser (index.html, buch.js, styles.css)
-  daten-beispiel.js      Beispieldaten (im Repository)
-  daten.js               Deine Daten (entsteht lokal, nie im Repository)
-beispiel/                Beispielperson mit 6 Wochen und Platzhalter-Silhouetten
-meine-daten/             Deine Daten (entsteht mit einrichten.py, nie im Repository)
-  einstellungen.json
+book/                    The book in your browser (index.html, book.js, styles.css)
+  data-example.js        Example data (in the repository)
+  data.js                Your data (created locally, never in the repository)
+example/                 Example person with 6 weeks and placeholder silhouettes
+my-data/                 Your data (created by setup.py, never in the repository)
+  settings.json
   start/                 front.jpg, side.jpg, optional start.jpg
-  wochen/JJJJ-MM-TT/     check-in.md, front.jpg, side.jpg
-vorlagen/check-in.md     Format eines Check-ins
-werkzeuge/               Skripte (Python)
-claude/                  Prompt für den Sonntags-Check-in mit Claude
-CLAUDE.md                Anweisung für Claude (Weg B)
+  weeks/YYYY-MM-DD/      check-in.md, front.jpg, side.jpg
+templates/check-in.md    Format of a check-in
+tools/                   Scripts (Python)
+claude/                  Prompt for the Sunday check-in with Claude
+CLAUDE.md                Instructions for Claude (way B)
 ```
 
-## Gut zu wissen
+## Good to know
 
-- **Kalorien:** positive Zahl = so viel unter deinem Tagesziel geblieben, negative Zahl = so viel darüber.
-- **Trainingspunkte:** Viele Geräte und Apps vergeben Punkte pro Einheit. Wie sie heißen, stellst du in `einstellungen.json` unter `training_punkte_name` ein. Ohne Punkte einfach leer lassen.
-- **Gewicht als Index:** Mit `"gewicht_anzeige": "index"` zeigt das Buch dein Gewicht als Index (Start = 100). Praktisch, wenn du Screenshots teilen willst, ohne Kilos zu zeigen.
-- **Challenges:** Eine kleine Wette pro Woche, zum Beispiel „im Schnitt 10.000 Schritte pro Tag“. Sie stehen auf der Wochenseite und gesammelt auf einer eigenen Seite.
-- Das Buch ersetzt keine ärztliche Beratung.
+- **Calories:** a positive number = that much under your daily target, a negative number = that much over it.
+- **Numbers:** write them the English way, `95.1` and `10,234`.
+- **Training points:** many machines and apps give points per session. Set their name in `settings.json` under `training_points_name`. No points? Just leave the column empty.
+- **Weight as an index:** with `"weight_display": "index"` the book shows your weight as an index (start = 100). Handy if you want to share screenshots without showing your weight.
+- **Challenges:** one small bet per week, for example "average 10,000 steps a day". They appear on the week's page and together on their own page.
+- The book is not medical advice.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE). Nutzen, anpassen und weitergeben ausdrücklich erwünscht.
+MIT, see [LICENSE](LICENSE). Use it, change it and pass it on.

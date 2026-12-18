@@ -1,6 +1,6 @@
-# Deine persoenlichen Daten bleiben auf deinem Rechner.
-meine-daten/
-buch/daten.js
+# Your personal data stays on your computer.
+my-data/
+book/data.js
 
 __pycache__/
 *.pyc
