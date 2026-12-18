@@ -1,11 +1,11 @@
 {
   "permissions": {
     "deny": [
-      "Read(./meine-daten/**/*.jpg)",
-      "Read(./meine-daten/**/*.jpeg)",
-      "Read(./meine-daten/**/*.png)",
-      "Read(./meine-daten/**/*.webp)",
-      "Read(./meine-daten/**/*.heic)"
+      "Read(./my-data/**/*.jpg)",
+      "Read(./my-data/**/*.jpeg)",
+      "Read(./my-data/**/*.png)",
+      "Read(./my-data/**/*.webp)",
+      "Read(./my-data/**/*.heic)"
     ]
   }
 }
