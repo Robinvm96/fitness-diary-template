@@ -1,5 +1,7 @@
 # Fitness-Tagebuch als Buch
 
+> **English:** The English edition (book, scripts, Claude instructions, example data) is in the [`en`](en/) folder. Start with [en/README.md](en/README.md).
+
 Eine Vorlage für ein persönliches Fitness- und Abnehm-Tagebuch. Jeden Sonntag trägst du deine Woche ein, und daraus entsteht ein Buch, das du im Browser durchblättern kannst: pro Woche eine Doppelseite mit Fotos, Kennzahlen und ein paar Sätzen dazu, am Ende Verlauf, Vergleich und eine „Körperreise“ aus freigestellten Seitenansichten.
 
 ![Eine Wochen-Doppelseite mit Beispieldaten](docs/vorschau-woche.png)
