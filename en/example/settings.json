@@ -1,0 +1,15 @@
+{
+  "title": "My fitness diary (example)",
+  "start_date": "2026-01-04",
+  "target_date": "2026-08-02",
+  "weeks_planned": 30,
+  "weight_unit": "kg",
+  "start_weight": 96.0,
+  "target_weight": 84.0,
+  "weight_display": "kg",
+  "commitment": "I decided not to quit this time.",
+  "why": "More energy every day, better health, and feeling good in my body again.",
+  "rule": "Not perfect. Just the next good decision.",
+  "calorie_app": "Calorie app",
+  "training_points_name": "Points"
+}

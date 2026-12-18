@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fitness diary</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="book" aria-label="Fitness diary">
+        <div class="book-spine" aria-hidden="true"></div>
+        <article class="page page-left" id="leftPage"></article>
+        <article class="page page-right" id="rightPage"></article>
+      </section>
+
+      <nav class="controls" aria-label="Navigation">
+        <button class="nav-button" id="prevPage" type="button" aria-label="Previous page">
+          <span aria-hidden="true">&lsaquo;</span>
+        </button>
+        <div class="page-count" id="pageCount"></div>
+        <button class="nav-button" id="nextPage" type="button" aria-label="Next page">
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button class="nav-button" id="endPage" type="button" aria-label="Jump to the end" title="To the end">
+          <span aria-hidden="true">&raquo;</span>
+        </button>
+      </nav>
+    </main>
+
+    <!-- The example data lives in the repository. data.js is created locally from my-data/
+         (python tools/build_book.py) and is never uploaded. -->
+    <script src="data-example.js"></script>
+    <script src="data.js" onerror="this.remove()"></script>
+    <script src="book.js"></script>
+  </body>
+</html>
